@@ -27,3 +27,6 @@ logs/
 *.njsproj
 *.sln
 *.swp
+
+# Nested repositories
+frontend/
