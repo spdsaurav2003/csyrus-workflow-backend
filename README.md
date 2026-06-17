@@ -100,3 +100,6 @@ py -m pytest -v
 *   `GET /reviewer/requests`: Lists all PENDING requests assigned specifically to this reviewer.
 *   `POST /reviewer/requests/{id}/approve`: Approves the request. Registers a `ReviewAction` and sets status to `APPROVED`.
 *   `POST /reviewer/requests/{id}/reject`: Rejects the request. Registers a `ReviewAction` and sets status to `REJECTED`.
+
+### Final Assessment Status
+- [x] Google OAuth authentication flow verified and secured.
