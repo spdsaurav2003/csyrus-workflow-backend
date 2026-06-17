@@ -8,6 +8,13 @@ from backend.app.database.session import engine
 from backend.app.models import Base
 from backend.app.api import auth, requests, reviewer
 
+from backend.app.core.config import settings
+
+
+print("=========================================")
+print(f"THE SERVER IS USING SECRET: {settings.GOOGLE_CLIENT_SECRET}")
+print("=========================================")
+
 @asynccontextmanager
 async def lifespan(app: FastAPI) -> AsyncGenerator[None, None]:
     """
