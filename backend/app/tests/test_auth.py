@@ -54,7 +54,7 @@ async def test_google_callback_success(client: httpx.AsyncClient, db) -> None:
         response = await client.get("/api/v1/auth/google/callback?code=mock_auth_code", follow_redirects=False)
         assert response.status_code == 307
         redirect_url: str = response.headers["location"]
-        assert "http://localhost:5173/login?token=" in redirect_url
+        assert "http://localhost:5173/auth/callback?token=" in redirect_url
         
         # Verify user registration
         result = await db.execute(select(User).filter(User.email == "newoauthuser@example.com"))

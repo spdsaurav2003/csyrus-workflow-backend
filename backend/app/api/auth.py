@@ -29,13 +29,13 @@ async def google_callback(code: str, db: AsyncSession = Depends(get_db)) -> Redi
     """
     try:
         jwt_token: str = await AuthService.handle_google_callback(db, code)
-        frontend_url: str = f"http://localhost:5173/login?token={jwt_token}"
+        frontend_url: str = f"http://localhost:5173/auth/callback?token={jwt_token}"
         return RedirectResponse(url=frontend_url)
     except HTTPException as he:
-        frontend_error_url: str = f"http://localhost:5173/login?error={he.detail}"
+        frontend_error_url: str = f"http://localhost:5173/auth/callback?error={he.detail}"
         return RedirectResponse(url=frontend_error_url)
     except Exception:
-        frontend_error_url = "http://localhost:5173/login?error=Authentication%20failed"
+        frontend_error_url = "http://localhost:5173/auth/callback?error=Authentication%20failed"
         return RedirectResponse(url=frontend_error_url)
 
 @router.get("/me", response_model=UserResponse)
